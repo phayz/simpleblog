@@ -8,11 +8,15 @@
     <link rel="stylesheet" href="/static/style.css">
     {{if .SearchEnabled}}<script src="/static/search.js" defer></script>{{end}}
     <script src="/static/theme-switcher.js" defer></script>
+    <script src="/static/sidebar-toggle.js" defer></script>
 </head>
 <body>
     <div class="container">
         <header class="site-header">
-            <button id="theme-toggle" aria-label="Toggle dark mode">&#x1F319;</button>
+            <div class="header-controls">
+                <button id="sidebar-toggle" aria-label="Toggle sidebar" title="Toggle sidebar"></button>
+                <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+            </div>
             <h1><a href="/">{{.Site.Site.Title}}</a></h1>
             <p>{{.Site.Site.Description}}</p>
         </header>

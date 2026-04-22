@@ -1,5 +1,13 @@
 {{define "sidebar"}}
 <div class="sidebar-content">
+    {{if .SearchEnabled}}
+    <section class="search">
+        <h3>Search</h3>
+        <input type="text" id="search-input" placeholder="Search posts...">
+        <div id="search-results"></div>
+    </section>
+    {{end}}
+
     {{if and .Site.Sidebar.ShowTags .Tags}}
     <section class="tag-cloud">
         <h3>Tags</h3>
@@ -19,14 +27,6 @@
             <li><a href="/{{.Slug}}.html">{{.Title}}</a></li>
             {{end}}
         </ul>
-    </section>
-    {{end}}
-
-    {{if .SearchEnabled}}
-    <section class="search">
-        <h3>Search</h3>
-        <input type="text" id="search-input" placeholder="Search posts...">
-        <div id="search-results"></div>
     </section>
     {{end}}
 </div>
