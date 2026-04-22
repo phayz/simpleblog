@@ -1,0 +1,20 @@
+site:
+  title: "My Blog"
+  description: "A simple static blog built with Go"
+  url: "http://localhost:8080"
+  author: "Anonymous"
+
+build:
+  content_dir: "content/posts"
+  output_dir: "public"
+
+sidebar:
+  position: "right"
+  show_tags: true
+  show_recent: true
+  recent_count: 5
+
+features:
+  rss: true
+  code_highlighting: true
+  search: true

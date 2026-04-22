@@ -1,0 +1,51 @@
+{{define "post"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Post.Title}} - {{.Site.Site.Title}}</title>
+    <meta name="description" content="{{.Post.Description}}">
+    <link rel="stylesheet" href="/static/style.css">
+    {{if .SearchEnabled}}<script src="/static/search.js" defer></script>{{end}}
+    <script src="/static/theme-switcher.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header class="site-header">
+            <button id="theme-toggle" aria-label="Toggle dark mode">&#x1F319;</button>
+            <h1><a href="/">{{.Site.Site.Title}}</a></h1>
+            <p>{{.Site.Site.Description}}</p>
+        </header>
+
+        <div class="main-layout {{if .SidebarLeft}}sidebar-left{{else}}sidebar-right{{end}}">
+            <main class="content">
+                <article class="post">
+                    <header class="post-header">
+                        <h1>{{.Post.Title}}</h1>
+                        <div class="post-meta">
+                            <time datetime="{{.Post.Date | formatISO}}">{{.Post.Date | formatDate}}</time>
+                            {{if .Post.Tags}}
+                            <span class="tags">
+                                {{range .Post.Tags}}<a href="/tags/{{. | urlize}}.html" class="tag">{{.}}</a>{{end}}
+                            </span>
+                            {{end}}
+                        </div>
+                    </header>
+                    <div class="post-content">
+                        {{.Content}}
+                    </div>
+                </article>
+            </main>
+
+            <aside class="sidebar">
+                {{template "sidebar" .}}
+            </aside>
+        </div>
+
+        <footer class="site-footer">
+            <p>&copy; {{now | formatDate}} {{.Site.Site.Author}}</p>
+        </footer>
+    </div>
+</body>
+</html>
+{{end}}

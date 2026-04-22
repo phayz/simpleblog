@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Site.Site.Title}}</title>
+    <meta name="description" content="{{.Site.Site.Description}}">
+    <link rel="stylesheet" href="/static/style.css">
+    {{if .SearchEnabled}}<script src="/static/search.js" defer></script>{{end}}
+</head>
+<body>
+    <div class="container">
+        <header class="site-header">
+            <h1><a href="/">{{.Site.Site.Title}}</a></h1>
+            <p>{{.Site.Site.Description}}</p>
+        </header>
+
+        <div class="main-layout {{if .SidebarLeft}}sidebar-left{{else}}sidebar-right{{end}}">
+            <main class="content">
+                {{if and .Post .Post.Title}}
+                <article class="post">
+                    <header class="post-header">
+                        <h1>{{.Post.Title}}</h1>
+                        <div class="post-meta">
+                            <time datetime="{{.Post.Date | formatISO}}">{{.Post.Date | formatDate}}</time>
+                            {{if .Post.Tags}}
+                            <span class="tags">
+                                {{range .Post.Tags}}<a href="/tags/{{. | urlize}}" class="tag">{{.}}</a>{{end}}
+                            </span>
+                            {{end}}
+                        </div>
+                    </header>
+                    <div class="post-content">
+                        {{.Content}}
+                    </div>
+                </article>
+                {{end}}
+
+                {{if .Posts}}
+                <section class="post-list">
+                    {{range .Posts}}
+                    <article class="post-preview">
+                        <h2><a href="/{{.Slug}}.html">{{.Title}}</a></h2>
+                        <div class="post-meta">
+                            <time datetime="{{.Date | formatISO}}">{{.Date | formatDate}}</time>
+                        </div>
+                        {{if .Description}}<p>{{.Description}}</p>{{end}}
+                        {{if .Tags}}
+                        <div class="tags">
+                            {{range .Tags}}<span class="tag">{{.}}</span>{{end}}
+                        </div>
+                        {{end}}
+                    </article>
+                    {{end}}
+                </section>
+                {{end}}
+            </main>
+
+            <aside class="sidebar">
+                <div class="sidebar-content">
+                    {{if and .Site.Sidebar.ShowTags .Tags}}
+                    <section class="widget tag-cloud">
+                        <h3>Tags</h3>
+                        <div class="tags">
+                            {{range $tag, $count := .Tags}}
+                            <a href="/tags/{{$tag | urlize}}" class="tag">{{$tag}}</a>
+                            {{end}}
+                        </div>
+                    </section>
+                    {{end}}
+
+                    {{if and .Site.Sidebar.ShowRecent .RecentPosts}}
+                    <section class="widget recent-posts">
+                        <h3>Recent Posts</h3>
+                        <ul>
+                            {{range .RecentPosts}}
+                            <li><a href="/{{.Slug}}.html">{{.Title}}</a></li>
+                            {{end}}
+                        </ul>
+                    </section>
+                    {{end}}
+
+                    {{if .SearchEnabled}}
+                    <section class="widget search">
+                        <h3>Search</h3>
+                        <input type="text" id="search-input" placeholder="Search posts...">
+                        <div id="search-results"></div>
+                    </section>
+                    {{end}}
+                </div>
+            </aside>
+        </div>
+
+        <footer class="site-footer">
+            <p>&copy; {{now | formatDate}} {{.Site.Site.Author}}</p>
+        </footer>
+    </div>
+</body>
+</html>
+
+{{define "sidebar"}}
+<div class="sidebar-content">
+    {{if and .Site.Sidebar.ShowTags .Tags}}
+    <section class="widget tag-cloud">
+        <h3>Tags</h3>
+        <div class="tags">
+            {{range $tag, $count := .Tags}}
+            <a href="/tags/{{$tag | urlize}}" class="tag">{{$tag}}</a>
+            {{end}}
+        </div>
+    </section>
+    {{end}}
+
+    {{if and .Site.Sidebar.ShowRecent .RecentPosts}}
+    <section class="widget recent-posts">
+        <h3>Recent Posts</h3>
+        <ul>
+            {{range .RecentPosts}}
+            <li><a href="/{{.Slug}}.html">{{.Title}}</a></li>
+            {{end}}
+        </ul>
+    </section>
+    {{end}}
+
+    {{if .SearchEnabled}}
+    <section class="widget search">
+        <h3>Search</h3>
+        <input type="text" id="search-input" placeholder="Search posts...">
+        <div id="search-results"></div>
+    </section>
+    {{end}}
+</div>
+{{end}}

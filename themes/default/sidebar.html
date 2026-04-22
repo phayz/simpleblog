@@ -1,0 +1,33 @@
+{{define "sidebar"}}
+<div class="sidebar-content">
+    {{if and .Site.Sidebar.ShowTags .Tags}}
+    <section class="tag-cloud">
+        <h3>Tags</h3>
+        <div class="tags">
+            {{range $tag, $count := .Tags}}
+            <a href="/tags/{{$tag | urlize}}.html" class="tag">{{$tag}}</a>
+            {{end}}
+        </div>
+    </section>
+    {{end}}
+
+    {{if and .Site.Sidebar.ShowRecent .RecentPosts}}
+    <section class="recent-posts">
+        <h3>Recent Posts</h3>
+        <ul>
+            {{range .RecentPosts}}
+            <li><a href="/{{.Slug}}.html">{{.Title}}</a></li>
+            {{end}}
+        </ul>
+    </section>
+    {{end}}
+
+    {{if .SearchEnabled}}
+    <section class="search">
+        <h3>Search</h3>
+        <input type="text" id="search-input" placeholder="Search posts...">
+        <div id="search-results"></div>
+    </section>
+    {{end}}
+</div>
+{{end}}
