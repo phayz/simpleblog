@@ -14,7 +14,8 @@ import (
 
 type RSS struct {
 	XMLName      xml.Name  `xml:"rss"`
-	Version      string    `xml:"version"`
+	Version      string    `xml:"version,attr"`
+	XmlnsContent string    `xml:"xmlns:content,attr"`
 	Channel      Channel   `xml:"channel"`
 }
 
@@ -29,12 +30,26 @@ type Channel struct {
 
 type Item struct {
 	Title       string    `xml:"title"`
-	Link       string    `xml:"link"`
-	Guid       string    `xml:"guid"`
-	PubDate    string    `xml:"pubDate"`
-	Description string   `xml:"description"`
-	Content    string    `xml:"content:encoded"`
-	Tags       []string  `xml:"category"`
+	Link        string    `xml:"link"`
+	Guid        string    `xml:"guid"`
+	PubDate     string    `xml:"pubDate"`
+	Description string    `xml:"description"`
+	Content     string    `xml:"-"`
+	Tags        []string  `xml:"category"`
+}
+
+func (i Item) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
+	type Alias Item
+	if err := e.EncodeElement(struct {
+		Alias
+		Content string `xml:"content:encoded"`
+	}{
+		Alias:   Alias(i),
+		Content: i.Content,
+	}, start); err != nil {
+		return err
+	}
+	return nil
 }
 
 type Atom struct {
@@ -73,7 +88,8 @@ func Generate(posts []content.Post, cfg *config.Config, outputDir string) error 
 	}
 
 	rss := RSS{
-		Version: "2.0",
+		Version:      "2.0",
+		XmlnsContent: "http://purl.org/rss/1.0/modules/content/",
 		Channel: Channel{
 			Title:       cfg.Site.Title,
 			Link:        siteURL,
@@ -157,3 +173,4 @@ func addXMLHeader(data []byte) []byte {
 	header := []byte(`<?xml version="1.0" encoding="UTF-8"?>` + "\n")
 	return append(header, data...)
 }
+

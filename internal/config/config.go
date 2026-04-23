@@ -11,6 +11,7 @@ type Config struct {
 	Build     BuildConfig     `yaml:"build"`
 	Sidebar   SidebarConfig   `yaml:"sidebar"`
 	Features  FeaturesConfig  `yaml:"features"`
+	Themes    ThemesConfig    `yaml:"themes"`
 }
 
 type SiteConfig struct {
@@ -18,11 +19,13 @@ type SiteConfig struct {
 	Description string `yaml:"description"`
 	URL         string `yaml:"url"`
 	Author      string `yaml:"author"`
+	Favicon     string `yaml:"favicon"`
 }
 
 type BuildConfig struct {
-	ContentDir string `yaml:"content_dir"`
-	OutputDir  string `yaml:"output_dir"`
+	ContentDir   string `yaml:"content_dir"`
+	OutputDir    string `yaml:"output_dir"`
+	PostsPerPage int    `yaml:"posts_per_page"`
 }
 
 type SidebarConfig struct {
@@ -36,6 +39,12 @@ type FeaturesConfig struct {
 	RSS                bool `yaml:"rss"`
 	CodeHighlighting   bool `yaml:"code_highlighting"`
 	Search            bool `yaml:"search"`
+}
+
+type ThemesConfig struct {
+	Templates string `yaml:"templates"`
+	Light     string `yaml:"light"`
+	Dark      string `yaml:"dark"`
 }
 
 func Default() *Config {
@@ -60,6 +69,11 @@ func Default() *Config {
 			RSS:                true,
 			CodeHighlighting: true,
 			Search:            true,
+		},
+		Themes: ThemesConfig{
+			Templates: "default",
+			Light:     "default",
+			Dark:      "modern",
 		},
 	}
 }
@@ -92,11 +106,23 @@ func (c *Config) Validate() error {
 	if c.Build.OutputDir == "" {
 		c.Build.OutputDir = "public"
 	}
+	if c.Build.PostsPerPage <= 0 {
+		c.Build.PostsPerPage = 10
+	}
 	if c.Sidebar.Position != "left" && c.Sidebar.Position != "right" {
 		c.Sidebar.Position = "right"
 	}
 	if c.Sidebar.RecentCount < 1 {
 		c.Sidebar.RecentCount = 5
+	}
+	if c.Themes.Templates == "" {
+		c.Themes.Templates = "default"
+	}
+	if c.Themes.Light == "" {
+		c.Themes.Light = c.Themes.Templates
+	}
+	if c.Themes.Dark == "" {
+		c.Themes.Dark = c.Themes.Templates
 	}
 	return nil
 }

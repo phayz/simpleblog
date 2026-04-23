@@ -38,19 +38,86 @@ a:hover {
 }
 
 .site-header {
-    padding: 30px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
     border-bottom: 1px solid var(--border);
-    text-align: center;
+}
+
+.rss-container {
+    order: 1;
+    display: flex;
+    align-items: center;
+}
+
+.header-controls {
+    order: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
 }
 
 .site-header h1 {
+    order: 3;
+    width: 100%;
+    text-align: center;
     font-size: 2.5em;
-    margin-bottom: 10px;
+    margin: 15px 0 10px 0;
+}
+
+.site-header p {
+    order: 4;
+    width: 100%;
+    text-align: center;
+    color: var(--text-muted);
 }
 
 .site-header a {
     text-decoration: none;
     color: var(--text);
+}
+
+#theme-toggle, #sidebar-toggle {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    color: var(--text);
+    padding: 0;
+}
+
+#theme-toggle svg, #sidebar-toggle svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+#theme-toggle:hover, #sidebar-toggle:hover {
+    background: var(--border);
+    transform: translateY(-2px);
+}
+
+#rss-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    text-decoration: none;
+}
+
+#rss-toggle svg {
+    width: 24px;
+    height: 24px;
+    display: block;
 }
 
 .main-layout {
@@ -84,6 +151,19 @@ a:hover {
 .sidebar {
     width: 280px;
     flex-shrink: 0;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, width 0.3s ease-in-out;
+}
+
+/* Hide sidebar with slide animation */
+.main-layout.sidebar-hidden .sidebar {
+    transform: translateX(-100%);
+    opacity: 0;
+    width: 0;
+}
+
+/* For right-positioned sidebar, slide right instead */
+.main-layout.sidebar-right.sidebar-hidden .sidebar {
+    transform: translateX(100%);
 }
 
 .sidebar-content section {
@@ -283,6 +363,36 @@ a:hover {
     padding: 30px 0;
     border-top: 1px solid var(--border);
     text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9em;
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+}
+
+.page-link {
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.page-link:hover {
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+}
+
+.page-info {
     color: var(--text-muted);
     font-size: 0.9em;
 }

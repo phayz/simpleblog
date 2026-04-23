@@ -44,4 +44,44 @@
     <category term="intro"></category>
     <category term="first-post"></category>
   </entry>
+  <entry>
+    <title>Hello World</title>
+    <link rel="alternate" href="http://localhost:8080/hello-world_2.html"></link>
+    <id>http://localhost:8080/hello-world_2.html</id>
+    <updated>2024-01-15T00:00:00Z</updated>
+    <summary>My first blog post</summary>
+    <content>&lt;h1&gt;Hello World&lt;/h1&gt;&#xA;&lt;p&gt;Welcome to my new blog! This is my first post written in Markdown.&lt;/p&gt;&#xA;&lt;h2&gt;Why Go?&lt;/h2&gt;&#xA;&lt;p&gt;I chose Go for this blog engine because:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;Fast compilation&lt;/strong&gt; - Go compiles very quickly&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Simple syntax&lt;/strong&gt; - Easy to read and maintain&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Great standard library&lt;/strong&gt; - Lots of built-in functionality&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Static binaries&lt;/strong&gt; - No runtime dependencies&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-go&#34;&gt;package main&#xA;&#xA;import &amp;quot;fmt&amp;quot;&#xA;&#xA;func main() {&#xA;    fmt.Println(&amp;quot;Hello, World!&amp;quot;)&#xA;}&#xA;&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;p&gt;This is just the beginning. Stay tuned for more posts about Go, web development, and more!&lt;/p&gt;&#xA;</content>
+    <category term="intro"></category>
+    <category term="first-post"></category>
+  </entry>
+  <entry>
+    <title>Hello World</title>
+    <link rel="alternate" href="http://localhost:8080/hello-world_3.html"></link>
+    <id>http://localhost:8080/hello-world_3.html</id>
+    <updated>2024-01-15T00:00:00Z</updated>
+    <summary>My first blog post</summary>
+    <content>&lt;h1&gt;Hello World&lt;/h1&gt;&#xA;&lt;p&gt;Welcome to my new blog! This is my first post written in Markdown.&lt;/p&gt;&#xA;&lt;h2&gt;Why Go?&lt;/h2&gt;&#xA;&lt;p&gt;I chose Go for this blog engine because:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;Fast compilation&lt;/strong&gt; - Go compiles very quickly&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Simple syntax&lt;/strong&gt; - Easy to read and maintain&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Great standard library&lt;/strong&gt; - Lots of built-in functionality&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Static binaries&lt;/strong&gt; - No runtime dependencies&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-go&#34;&gt;package main&#xA;&#xA;import &amp;quot;fmt&amp;quot;&#xA;&#xA;func main() {&#xA;    fmt.Println(&amp;quot;Hello, World!&amp;quot;)&#xA;}&#xA;&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;p&gt;This is just the beginning. Stay tuned for more posts about Go, web development, and more!&lt;/p&gt;&#xA;</content>
+    <category term="intro"></category>
+    <category term="first-post"></category>
+  </entry>
+  <entry>
+    <title>Hello World</title>
+    <link rel="alternate" href="http://localhost:8080/hello-world_4.html"></link>
+    <id>http://localhost:8080/hello-world_4.html</id>
+    <updated>2024-01-15T00:00:00Z</updated>
+    <summary>My first blog post</summary>
+    <content>&lt;h1&gt;Hello World&lt;/h1&gt;&#xA;&lt;p&gt;Welcome to my new blog! This is my first post written in Markdown.&lt;/p&gt;&#xA;&lt;h2&gt;Why Go?&lt;/h2&gt;&#xA;&lt;p&gt;I chose Go for this blog engine because:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;Fast compilation&lt;/strong&gt; - Go compiles very quickly&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Simple syntax&lt;/strong&gt; - Easy to read and maintain&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Great standard library&lt;/strong&gt; - Lots of built-in functionality&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Static binaries&lt;/strong&gt; - No runtime dependencies&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-go&#34;&gt;package main&#xA;&#xA;import &amp;quot;fmt&amp;quot;&#xA;&#xA;func main() {&#xA;    fmt.Println(&amp;quot;Hello, World!&amp;quot;)&#xA;}&#xA;&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;p&gt;This is just the beginning. Stay tuned for more posts about Go, web development, and more!&lt;/p&gt;&#xA;</content>
+    <category term="intro"></category>
+    <category term="first-post"></category>
+  </entry>
+  <entry>
+    <title>Hello World</title>
+    <link rel="alternate" href="http://localhost:8080/hello-world_5.html"></link>
+    <id>http://localhost:8080/hello-world_5.html</id>
+    <updated>2024-01-15T00:00:00Z</updated>
+    <summary>My first blog post</summary>
+    <content>&lt;h1&gt;Hello World&lt;/h1&gt;&#xA;&lt;p&gt;Welcome to my new blog! This is my first post written in Markdown.&lt;/p&gt;&#xA;&lt;h2&gt;Why Go?&lt;/h2&gt;&#xA;&lt;p&gt;I chose Go for this blog engine because:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;Fast compilation&lt;/strong&gt; - Go compiles very quickly&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Simple syntax&lt;/strong&gt; - Easy to read and maintain&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Great standard library&lt;/strong&gt; - Lots of built-in functionality&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Static binaries&lt;/strong&gt; - No runtime dependencies&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-go&#34;&gt;package main&#xA;&#xA;import &amp;quot;fmt&amp;quot;&#xA;&#xA;func main() {&#xA;    fmt.Println(&amp;quot;Hello, World!&amp;quot;)&#xA;}&#xA;&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;p&gt;This is just the beginning. Stay tuned for more posts about Go, web development, and more!&lt;/p&gt;&#xA;</content>
+    <category term="intro"></category>
+    <category term="first-post"></category>
+  </entry>
 </feed>

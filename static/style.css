@@ -69,14 +69,14 @@ a:hover {
     color: var(--text-muted);
 }
 
-#theme-toggle, #sidebar-toggle {
+#theme-toggle, #sidebar-toggle, #rss-toggle {
     background: var(--bg-alt);
     border: 1px solid var(--border);
     border-radius: 8px;
     width: 40px;
     height: 40px;
     cursor: pointer;
-    display: flex;
+    display: flex !important;
     align-items: center;
     justify-content: center;
     transition: all 0.2s;
@@ -84,13 +84,13 @@ a:hover {
     padding: 0;
 }
 
-#theme-toggle svg, #sidebar-toggle svg {
+#theme-toggle svg, #sidebar-toggle svg, #rss-toggle svg {
     width: 20px;
     height: 20px;
     display: block;
 }
 
-#theme-toggle:hover, #sidebar-toggle:hover {
+#theme-toggle:hover, #sidebar-toggle:hover, #rss-toggle:hover {
     background: var(--border);
     transform: translateY(-2px);
 }
@@ -103,6 +103,15 @@ a:hover {
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+.rss-container {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    height: 2.5em;
+    display: flex;
+    align-items: center;
 }
 
 .main-layout {
@@ -322,6 +331,36 @@ a.tag:hover {
 .recent-posts a:hover {
     background: var(--border);
     color: var(--accent);
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+}
+
+.page-link {
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.page-link:hover {
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+}
+
+.page-info {
+    color: var(--text-muted);
+    font-size: 0.9em;
 }
 
 .search input {

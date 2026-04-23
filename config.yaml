@@ -2,11 +2,13 @@ site:
   title: "My Blog"
   description: "A simple static blog built with Go"
   url: "http://localhost:8080"
-  author: "Anonymous"
+  author: "Russell Dickenson"
+  favicon: "/static/favicon.ico"
 
 build:
   content_dir: "content/posts"
   output_dir: "public"
+  posts_per_page: 4
 
 sidebar:
   position: "right"
@@ -18,3 +20,8 @@ features:
   rss: true
   code_highlighting: true
   search: true
+
+themes:
+  templates: "modern"
+  light: "default"
+  dark: "modern"

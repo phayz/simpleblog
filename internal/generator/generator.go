@@ -31,6 +31,12 @@ type PageData struct {
 	SidebarLeft   bool
 	SearchEnabled bool
 	TagName       string
+	CurrentPage   int
+	TotalPages    int
+	PrevLink      string
+	NextLink      string
+	HasPrev       bool
+	HasNext       bool
 }
 
 func New(cfg *config.Config) *Generator {
@@ -71,7 +77,7 @@ func New(cfg *config.Config) *Generator {
 }
 
 func (g *Generator) LoadTemplates() error {
-	themePath := "themes/default"
+	themePath := filepath.Join("themes", g.cfg.Themes.Templates)
 
 	pattern := themePath + "/*.html"
 	files, err := filepath.Glob(pattern)
@@ -121,8 +127,30 @@ func (g *Generator) Generate(posts []content.Post) error {
 	emptyPost := content.Post{}
 	data.Post = &emptyPost
 
-	if err := g.generateIndex(data); err != nil {
-		return err
+	// Pagination logic
+	published := data.Posts
+	perPage := g.cfg.Build.PostsPerPage
+	totalPages := (len(published) + perPage - 1) / perPage
+	if totalPages == 0 {
+		totalPages = 1
+	}
+
+	for i := 0; i < totalPages; i++ {
+		start := i * perPage
+		end := start + perPage
+		if end > len(published) {
+			end = len(published)
+		}
+
+		pagePosts := published[start:end]
+		pageData := data
+		pageData.Posts = pagePosts
+		pageData.CurrentPage = i + 1
+		pageData.TotalPages = totalPages
+
+		if err := g.generateIndex(pageData, i+1, totalPages); err != nil {
+			return err
+		}
 	}
 
 	for _, post := range posts {
@@ -149,10 +177,33 @@ func (g *Generator) copyStatic() error {
 		return err
 	}
 
+	// Copy static files, excluding old style.css (now provided by themes)
 	if _, err := os.Stat(staticSrc); err == nil {
-		if err := copyDir(staticSrc, staticDst); err != nil {
+		if err := copyDirExcluding(staticSrc, staticDst, []string{"style.css"}); err != nil {
 			return err
 		}
+	}
+
+	// Copy light theme CSS
+	lightCSSPath := filepath.Join("themes", g.cfg.Themes.Light, "style.css")
+	if data, err := os.ReadFile(lightCSSPath); err == nil {
+		lightDst := filepath.Join(staticDst, "style-light.css")
+		if err := os.WriteFile(lightDst, data, 0644); err != nil {
+			return fmt.Errorf("failed to write light CSS: %w", err)
+		}
+	} else {
+		return fmt.Errorf("light theme CSS not found at %s: %w", lightCSSPath, err)
+	}
+
+	// Copy dark theme CSS
+	darkCSSPath := filepath.Join("themes", g.cfg.Themes.Dark, "style.css")
+	if data, err := os.ReadFile(darkCSSPath); err == nil {
+		darkDst := filepath.Join(staticDst, "style-dark.css")
+		if err := os.WriteFile(darkDst, data, 0644); err != nil {
+			return fmt.Errorf("failed to write dark CSS: %w", err)
+		}
+	} else {
+		return fmt.Errorf("dark theme CSS not found at %s: %w", darkCSSPath, err)
 	}
 
 	return nil
@@ -196,11 +247,37 @@ func (g *Generator) buildPageData() PageData {
 		RecentPosts:    recent,
 		SidebarLeft:    sidebarLeft,
 		SearchEnabled: g.cfg.Features.Search,
+		CurrentPage:    1,
+		TotalPages:     1,
+		PrevLink:       "",
+		NextLink:       "",
+		HasPrev:        false,
+		HasNext:        false,
 	}
 }
 
-func (g *Generator) generateIndex(data PageData) error {
-	return g.renderTemplate("layout", data, "index.html")
+func (g *Generator) generateIndex(data PageData, page int, totalPages int) error {
+	data.HasPrev = page > 1
+	data.HasNext = page < totalPages
+
+	if data.HasPrev {
+		if page == 2 {
+			data.PrevLink = "/index.html"
+		} else {
+			data.PrevLink = fmt.Sprintf("/page/%d/index.html", page-1)
+		}
+	}
+
+	if data.HasNext {
+		data.NextLink = fmt.Sprintf("/page/%d/index.html", page+1)
+	}
+
+	output := "index.html"
+	if page > 1 {
+		output = fmt.Sprintf("page/%d/index.html", page)
+	}
+
+	return g.renderTemplate("layout", data, output)
 }
 
 func (g *Generator) generatePost(post content.Post, data PageData) error {
@@ -226,15 +303,9 @@ func (g *Generator) generateTagPages(data PageData) error {
 			}
 		}
 
-		tagData := PageData{
-			Site:           data.Site,
-			Posts:         tagPosts,
-			Tags:          data.Tags,
-			RecentPosts:   data.RecentPosts,
-			SidebarLeft:   data.SidebarLeft,
-			SearchEnabled: data.SearchEnabled,
-			TagName:       tag,
-		}
+		tagData := data
+		tagData.Posts = tagPosts
+		tagData.TagName = tag
 
 		tagFile := tag + ".html"
 		if err := g.renderTemplate("tag", tagData, "tags/"+tagFile); err != nil {
@@ -275,12 +346,25 @@ func (g *Generator) renderTemplate(name string, data interface{}, output string)
 }
 
 func copyDir(src, dst string) error {
+	return copyDirExcluding(src, dst, nil)
+}
+
+func copyDirExcluding(src, dst string, exclude []string) error {
+	excludeMap := make(map[string]bool)
+	for _, f := range exclude {
+		excludeMap[f] = true
+	}
+
 	return filepath.Walk(src, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
 		}
 
 		rel, _ := filepath.Rel(src, path)
+		if excludeMap[rel] {
+			return nil
+		}
+
 		dstPath := filepath.Join(dst, rel)
 
 		if info.IsDir() {

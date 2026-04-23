@@ -21,10 +21,10 @@ var (
 )
 
 func init() {
-	flag.StringVar(&configPath, "c", "config.yaml", "Path to config file")
+	flag.StringVar(&configPath, "config", "config.yaml", "Path to config file")
 	flag.BoolVar(&buildOnly, "build", true, "Build the site (default: true)")
 	flag.BoolVar(&serveFlag, "serve", false, "Build and serve the site")
-	flag.IntVar(&port, "p", 8080, "Port to serve on")
+	flag.IntVar(&port, "port", 8080, "Port to serve on")
 	flag.Parse()
 }
 

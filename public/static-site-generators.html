@@ -5,14 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Static Site Generators - My Blog</title>
     <meta name="description" content="Why static sites are great">
+    <link rel="icon" href="/static/favicon.ico">
     <link rel="stylesheet" href="/static/style.css">
     <script src="/static/search.js" defer></script>
     <script src="/static/theme-switcher.js" defer></script>
+    <script src="/static/sidebar-toggle.js" defer></script>
 </head>
 <body>
     <div class="container">
         <header class="site-header">
-            <button id="theme-toggle" aria-label="Toggle dark mode">&#x1F319;</button>
+            <div class="header-controls">
+                <button id="sidebar-toggle" aria-label="Toggle sidebar" title="Toggle sidebar"></button>
+                <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+            </div>
             <h1><a href="/">My Blog</a></h1>
             <p>A simple static blog built with Go</p>
         </header>
@@ -26,7 +31,7 @@
                             <time datetime="2024-02-01T00:00:00Z">February 1, 2024</time>
                             
                             <span class="tags">
-                                <a href="/tags/static-site.html" class="tag">static-site</a><a href="/tags/web-development.html" class="tag">web-development</a>
+                                <a href="/tags/static-site" class="tag">static-site</a><a href="/tags/web-development" class="tag">web-development</a>
                             </span>
                             
                         </div>
@@ -65,38 +70,30 @@
                 
 <div class="sidebar-content">
     
-    <section class="search">
-        <h3>Search</h3>
-        <input type="text" id="search-input" placeholder="Search posts...">
-        <div id="search-results"></div>
-    </section>
-    
-
-    
-    <section class="tag-cloud">
+    <section class="widget tag-cloud">
         <h3>Tags</h3>
         <div class="tags">
             
-            <a href="/tags/first-post.html" class="tag">first-post</a>
+            <a href="/tags/first-post" class="tag">first-post</a>
             
-            <a href="/tags/go.html" class="tag">go</a>
+            <a href="/tags/go" class="tag">go</a>
             
-            <a href="/tags/intro.html" class="tag">intro</a>
+            <a href="/tags/intro" class="tag">intro</a>
             
-            <a href="/tags/markdown.html" class="tag">markdown</a>
+            <a href="/tags/markdown" class="tag">markdown</a>
             
-            <a href="/tags/static-site.html" class="tag">static-site</a>
+            <a href="/tags/static-site" class="tag">static-site</a>
             
-            <a href="/tags/tutorial.html" class="tag">tutorial</a>
+            <a href="/tags/tutorial" class="tag">tutorial</a>
             
-            <a href="/tags/web-development.html" class="tag">web-development</a>
+            <a href="/tags/web-development" class="tag">web-development</a>
             
         </div>
     </section>
     
 
     
-    <section class="recent-posts">
+    <section class="widget recent-posts">
         <h3>Recent Posts</h3>
         <ul>
             
@@ -108,7 +105,17 @@
             
             <li><a href="/hello-world.html">Hello World</a></li>
             
+            <li><a href="/hello-world_2.html">Hello World</a></li>
+            
         </ul>
+    </section>
+    
+
+    
+    <section class="widget search">
+        <h3>Search</h3>
+        <input type="text" id="search-input" placeholder="Search posts...">
+        <div id="search-results"></div>
     </section>
     
 </div>
@@ -117,7 +124,7 @@
         </div>
 
         <footer class="site-footer">
-            <p>&copy; April 23, 2026 Anonymous</p>
+            <p>&copy; April 23, 2026 Russell Dickenson</p>
         </footer>
     </div>
 </body>
