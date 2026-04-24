@@ -51,13 +51,37 @@ a:hover {
 .site-header {
     padding: 30px 0;
     border-bottom: 1px solid var(--border);
-    text-align: center;
-    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 
 .site-header h1 {
-    font-size: 2.5em;
-    margin-bottom: 10px;
+    margin: 0;
+    font-size: 1.8em;
+}
+
+.site-description {
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.site-header h1 {
+    font-size: 1.8em;
+    margin: 0;
 }
 
 .site-header a {
@@ -66,6 +90,11 @@ a:hover {
 }
 
 .site-header p {
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.site-description {
     color: var(--text-muted);
 }
 
@@ -96,20 +125,12 @@ a:hover {
 }
 
 .header-controls {
-    position: absolute;
-    top: 30px;
-    right: 0;
-    height: 2.5em; /* Match h1 line height */
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
 .rss-container {
-    position: absolute;
-    top: 30px;
-    left: 0;
-    height: 2.5em;
     display: flex;
     align-items: center;
 }
