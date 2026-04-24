@@ -38,7 +38,7 @@
                         {{if .Description}}<p>{{.Description}}</p>{{end}}
                         {{if .Tags}}
                         <div class="tags">
-                            {{range .Tags}}<span class="tag">{{.}}</span>{{end}}
+                            {{range .Tags}}<a href="/tags/{{. | urlize}}.html" class="tag">{{.}}</a>{{end}}
                         </div>
                         {{end}}
                     </article>

@@ -270,6 +270,10 @@ body {
     color: var(--link-color);
 }
 
+.post-preview .tag:hover {
+    color: white;
+}
+
 .tag {
     display: inline-block;
     background: var(--tag-bg);

@@ -282,6 +282,10 @@ a:hover {
     color: var(--accent);
 }
 
+.post-preview .tag:hover {
+    color: var(--bg);
+}
+
 .tag {
     display: inline-block;
     background: var(--tag-bg);
