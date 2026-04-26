@@ -6,6 +6,8 @@ image: alpine:latest
 stages:
 - test
 - secret-detection
+- deploy
+
 sast:
   stage: test
 include:
