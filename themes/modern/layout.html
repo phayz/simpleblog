@@ -37,7 +37,7 @@
                             <time datetime="{{.Post.Date | formatISO}}">{{.Post.Date | formatDate}}</time>
                             {{if .Post.Tags}}
                             <span class="tags">
-                                {{range .Post.Tags}}<a href="/tags/{{. | urlize}}" class="tag">{{.}}</a>{{end}}
+                                {{range .Post.Tags}}<a href="/tags/{{. | urlize}}.html" class="tag">{{.}}</a>{{end}}
                             </span>
                             {{end}}
                         </div>
@@ -89,7 +89,7 @@
                         <h3>Tags</h3>
                         <div class="tags">
                             {{range $tag, $count := .Tags}}
-                            <a href="/tags/{{$tag | urlize}}" class="tag">{{$tag}}</a>
+                            <a href="/tags/{{$tag | urlize}}.html" class="tag">{{$tag}}</a>
                             {{end}}
                         </div>
                     </section>
@@ -131,7 +131,7 @@
         <h3>Tags</h3>
         <div class="tags">
             {{range $tag, $count := .Tags}}
-            <a href="/tags/{{$tag | urlize}}" class="tag">{{$tag}}</a>
+            <a href="/tags/{{$tag | urlize}}.html" class="tag">{{$tag}}</a>
             {{end}}
         </div>
     </section>

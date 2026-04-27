@@ -6,7 +6,6 @@
     <title>{{.Post.Title}} - {{.Site.Site.Title}}</title>
     <meta name="description" content="{{.Post.Description}}">
     {{if .Site.Site.Favicon}}<link rel="icon" href="{{.Site.Site.Favicon}}">{{end}}
-    <link rel="stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="/static/style-light.css" id="theme-stylesheet">
     {{if .SearchEnabled}}<script src="/static/search.js" defer></script>{{end}}
     <script src="/static/theme-switcher.js" defer></script>
@@ -15,6 +14,10 @@
 <body>
     <div class="container">
         <header class="site-header">
+            <div class="header-title">
+                <h1><a href="/">{{.Site.Site.Title}}</a></h1>
+                <p class="site-description">{{.Site.Site.Description}}</p>
+            </div>
             <div class="header-controls">
                 <div class="rss-container">
                     <a id="rss-toggle" href="/feed.xml" aria-label="RSS Feed" title="RSS Feed"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a>
@@ -22,8 +25,6 @@
                 <button id="sidebar-toggle" aria-label="Toggle sidebar" title="Toggle sidebar"></button>
                 <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
             </div>
-            <h1><a href="/">{{.Site.Site.Title}}</a></h1>
-            <p>{{.Site.Site.Description}}</p>
         </header>
 
         <div class="main-layout {{if .SidebarLeft}}sidebar-left{{else}}sidebar-right{{end}}">
@@ -35,7 +36,7 @@
                             <time datetime="{{.Post.Date | formatISO}}">{{.Post.Date | formatDate}}</time>
                             {{if .Post.Tags}}
                             <span class="tags">
-                                {{range .Post.Tags}}<a href="/tags/{{. | urlize}}" class="tag">{{.}}</a>{{end}}
+                                {{range .Post.Tags}}<a href="/tags/{{. | urlize}}.html" class="tag">{{.}}</a>{{end}}
                             </span>
                             {{end}}
                         </div>
