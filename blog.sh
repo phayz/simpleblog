@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/ash
 
 # Detect platform and run appropriate binary
 case "$(uname -s)" in
