@@ -23,10 +23,12 @@ secret_detection:
 pages:
   stage: deploy
   script:
-    # 1. Ensure your Go binary has executable permissions
+    # 1. Ensure your shell binary has executable permissions
     - chmod +x ./blog.sh
+    # 2. Ensure your Go binaies have executable permissions
+    - chmod +x ./bin/*
 
-    # 2. Run your blog engine.
+    # 3. Run your blog engine.
     # (Adjust this command if your engine requires specific flags, e.g., ./blog-engine --build)
     - ./blog.sh
 
