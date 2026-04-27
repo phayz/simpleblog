@@ -24,7 +24,7 @@ pages:
   stage: deploy
   script:
     # 1. Ensure your Go binary has executable permissions
-    # - chmod +x ./blog
+    - chmod +x ./blog.sh
 
     # 2. Run your blog engine.
     # (Adjust this command if your engine requires specific flags, e.g., ./blog-engine --build)
