@@ -7,10 +7,6 @@
 *.test
 *.out
 
-# Binaries
-/bin/
-/build/
-
 # Dependencies (optional)
 /vendor/
 
