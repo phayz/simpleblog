@@ -52,7 +52,7 @@
                 <section class="post-list">
                     {{range .Posts}}
                     <article class="post-preview">
-                        <h2><a href="/{{.Slug}}.html">{{.Title}}</a></h2>
+                        <h2><a href="/posts/{{.Slug}}.html">{{.Title}}</a></h2>
                         <div class="post-meta">
                             <time datetime="{{.Date | formatISO}}">{{.Date | formatDate}}</time>
                         </div>
@@ -100,7 +100,7 @@
                         <h3>Recent Posts</h3>
                         <ul>
                             {{range .RecentPosts}}
-                            <li><a href="/{{.Slug}}.html">{{.Title}}</a></li>
+                            <li><a href="/posts/{{.Slug}}.html">{{.Title}}</a></li>
                             {{end}}
                         </ul>
                     </section>
@@ -142,7 +142,7 @@
         <h3>Recent Posts</h3>
         <ul>
             {{range .RecentPosts}}
-            <li><a href="/{{.Slug}}.html">{{.Title}}</a></li>
+            <li><a href="/posts/{{.Slug}}.html">{{.Title}}</a></li>
             {{end}}
         </ul>
     </section>

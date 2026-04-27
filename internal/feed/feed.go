@@ -107,8 +107,8 @@ func Generate(posts []content.Post, cfg *config.Config, outputDir string) error 
 
 		item := Item{
 			Title:       p.Title,
-			Link:        siteURL + p.Slug + ".html",
-			Guid:        siteURL + p.Slug + ".html",
+			Link:        siteURL + "posts/" + p.Slug + ".html",
+			Guid:        siteURL + "posts/" + p.Slug + ".html",
 			PubDate:    p.Date.Format(time.RFC1123),
 			Description: p.Description,
 			Content:    p.HTML,
@@ -150,8 +150,8 @@ func Generate(posts []content.Post, cfg *config.Config, outputDir string) error 
 
 		entry := Entry{
 			Title:   p.Title,
-			Link:    []Link{{Rel: "alternate", Href: siteURL + p.Slug + ".html"}},
-			ID:      siteURL + p.Slug + ".html",
+			Link:    []Link{{Rel: "alternate", Href: siteURL + "posts/" + p.Slug + ".html"}},
+			ID:      siteURL + "posts/" + p.Slug + ".html",
 			Updated: p.Date.Format(time.RFC3339),
 			Summary: p.Description,
 			Content: p.HTML,

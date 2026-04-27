@@ -284,7 +284,7 @@ func (g *Generator) generatePost(post content.Post, data PageData) error {
 	data.Post = &post
 	data.Content = template.HTML(post.HTML)
 
-	filename := post.Slug + ".html"
+	filename := filepath.Join("posts", post.Slug+".html")
 
 	return g.renderTemplate("post", data, filename)
 }

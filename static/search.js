@@ -46,7 +46,7 @@
         }
 
         searchResults.innerHTML = results.map(post => `
-            <a href="/${post.slug}.html">
+            <a href="/posts/${post.slug}.html">
                 <strong>${escapeHTML(post.title)}</strong>
                 <small>${formatDate(post.date)}</small>
             </a>
