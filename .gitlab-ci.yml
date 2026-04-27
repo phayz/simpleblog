@@ -24,13 +24,15 @@ pages:
   stage: deploy
   script:
     # 1. Ensure your shell binary has executable permissions
-    - chmod +x ./blog.sh
+    # - chmod +x ./blog.sh
     # 2. Ensure your Go binaies have executable permissions
-    - chmod +x ./bin/*
+    # - chmod +x ./bin/*
+    - chmod +x ./bin/blog-linux-amd64
 
     # 3. Run your blog engine.
     # (Adjust this command if your engine requires specific flags, e.g., ./blog-engine --build)
-    - ./blog.sh
+    # - ./blog.sh
+    - ./bin/blog-linux-amd64
 
     # NOTE: GitLab Pages strictly requires the generated HTML files
     # to be inside a directory named exactly "public".
