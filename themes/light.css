@@ -194,6 +194,10 @@ body {
     margin-bottom: 30px;
 }
 
+.post {
+    padding: 20px;
+}
+
 .post-header h1 {
     font-size: 2em;
     margin-bottom: 10px;
