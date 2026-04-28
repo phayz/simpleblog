@@ -350,8 +350,9 @@ func (g *Generator) renderTemplate(name string, data interface{}, output string)
 	}
 
 	var buf bytes.Buffer
-	if err := tmpl.Execute(&buf, data); err != nil {
-		return err
+	err := tmpl.Execute(&buf, data)
+	if err != nil {
+		return fmt.Errorf("execute %s: %w", name, err)
 	}
 
 	outPath := filepath.Join(g.cfg.OutputPath(), output)
