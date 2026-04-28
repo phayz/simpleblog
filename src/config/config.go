@@ -42,9 +42,8 @@ type FeaturesConfig struct {
 }
 
 type ThemesConfig struct {
-	Templates string `yaml:"templates"`
-	Light     string `yaml:"light"`
-	Dark      string `yaml:"dark"`
+	Light string `yaml:"light"`
+	Dark  string `yaml:"dark"`
 }
 
 func Default() *Config {
@@ -71,9 +70,8 @@ func Default() *Config {
 			Search:            true,
 		},
 		Themes: ThemesConfig{
-			Templates: "default",
-			Light:     "default",
-			Dark:      "modern",
+			Light: "light",
+			Dark:  "dark",
 		},
 	}
 }
@@ -115,14 +113,11 @@ func (c *Config) Validate() error {
 	if c.Sidebar.RecentCount < 1 {
 		c.Sidebar.RecentCount = 5
 	}
-	if c.Themes.Templates == "" {
-		c.Themes.Templates = "default"
-	}
 	if c.Themes.Light == "" {
-		c.Themes.Light = c.Themes.Templates
+		c.Themes.Light = "light"
 	}
 	if c.Themes.Dark == "" {
-		c.Themes.Dark = c.Themes.Templates
+		c.Themes.Dark = "dark"
 	}
 	return nil
 }

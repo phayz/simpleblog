@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/user/myblog/internal/config"
-	"github.com/user/myblog/internal/content"
-	"github.com/user/myblog/internal/feed"
-	"github.com/user/myblog/internal/generator"
-	"github.com/user/myblog/internal/search"
+	"myblog/config"
+	"myblog/content"
+	"myblog/feed"
+	"myblog/generator"
+	"myblog/search"
 )
 
 var (
@@ -26,7 +26,7 @@ var (
 
 func init() {
 	flag.StringVar(&configPath, "config", "config.yaml", "Path to config file")
-flag.BoolVar(&buildOnly, "build", true, "Build the site")
+	flag.BoolVar(&buildOnly, "build", true, "Build the site")
 	flag.BoolVar(&serveFlag, "serve", false, "Build and serve the site")
 	flag.IntVar(&port, "port", 8080, "Port to serve on")
 

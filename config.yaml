@@ -22,6 +22,5 @@ features:
   search: true
 
 themes:
-  templates: "modern"
-  light: "default"
-  dark: "modern"
+  light: "light"
+  dark: "dark"

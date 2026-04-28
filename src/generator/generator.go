@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/user/myblog/internal/config"
-	"github.com/user/myblog/internal/content"
+	"myblog/config"
+	"myblog/content"
 )
 
 type Generator struct {
@@ -77,7 +77,7 @@ func New(cfg *config.Config) *Generator {
 }
 
 func (g *Generator) LoadTemplates() error {
-	themePath := filepath.Join("themes", g.cfg.Themes.Templates)
+	themePath := "themes"
 
 	pattern := themePath + "/*.html"
 	files, err := filepath.Glob(pattern)
@@ -177,7 +177,7 @@ func (g *Generator) copyStatic() error {
 		return err
 	}
 
-	// Copy static files, excluding old style.css (now provided by themes)
+	// Copy static files
 	if _, err := os.Stat(staticSrc); err == nil {
 		if err := copyDirExcluding(staticSrc, staticDst, []string{"style.css"}); err != nil {
 			return err
@@ -185,9 +185,13 @@ func (g *Generator) copyStatic() error {
 	}
 
 	// Copy light theme CSS
-	lightCSSPath := filepath.Join("themes", g.cfg.Themes.Light, "style.css")
+	lightCSSPath := filepath.Join("themes", g.cfg.Themes.Light+".css")
+	themesDst := filepath.Join(g.cfg.OutputPath(), "themes")
+	if err := os.MkdirAll(themesDst, 0755); err != nil {
+		return err
+	}
 	if data, err := os.ReadFile(lightCSSPath); err == nil {
-		lightDst := filepath.Join(staticDst, "style-light.css")
+		lightDst := filepath.Join(themesDst, "light.css")
 		if err := os.WriteFile(lightDst, data, 0644); err != nil {
 			return fmt.Errorf("failed to write light CSS: %w", err)
 		}
@@ -196,9 +200,9 @@ func (g *Generator) copyStatic() error {
 	}
 
 	// Copy dark theme CSS
-	darkCSSPath := filepath.Join("themes", g.cfg.Themes.Dark, "style.css")
+	darkCSSPath := filepath.Join("themes", g.cfg.Themes.Dark+".css")
 	if data, err := os.ReadFile(darkCSSPath); err == nil {
-		darkDst := filepath.Join(staticDst, "style-dark.css")
+		darkDst := filepath.Join(themesDst, "dark.css")
 		if err := os.WriteFile(darkDst, data, 0644); err != nil {
 			return fmt.Errorf("failed to write dark CSS: %w", err)
 		}

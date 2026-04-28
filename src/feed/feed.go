@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/user/myblog/internal/config"
-	"github.com/user/myblog/internal/content"
+	"myblog/config"
+	"myblog/content"
 )
 
 type RSS struct {
@@ -173,4 +173,3 @@ func addXMLHeader(data []byte) []byte {
 	header := []byte(`<?xml version="1.0" encoding="UTF-8"?>` + "\n")
 	return append(header, data...)
 }
-

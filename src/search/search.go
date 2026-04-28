@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/user/myblog/internal/content"
+	"myblog/content"
 )
 
 type SearchIndex struct {
