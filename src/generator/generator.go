@@ -75,7 +75,7 @@ func New(cfg *config.Config) *Generator {
 	g.funcMap["baseURL"] = func() string {
 		url := g.cfg.Site.BaseURL
 		if url == "" {
-			return ""
+			return "/"
 		}
 		if !strings.HasPrefix(url, "/") {
 			url = "/" + url
