@@ -18,10 +18,10 @@ import (
 )
 
 var (
-	configPath  string
-	buildOnly   bool
+	configPath string
+	buildOnly  bool
 	serveFlag  bool
-	port      int
+	port       int
 )
 
 func init() {
