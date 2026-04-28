@@ -15,6 +15,7 @@ type Config struct {
 }
 
 type SiteConfig struct {
+	BaseURL     string `yaml:"base_url"`
 	Title       string `yaml:"title"`
 	Description string `yaml:"description"`
 	URL         string `yaml:"url"`

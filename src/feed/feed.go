@@ -87,6 +87,18 @@ func Generate(posts []content.Post, cfg *config.Config, outputDir string) error 
 		siteURL += "/"
 	}
 
+	// Add base URL prefix for subdirectory deployment
+	baseURL := cfg.Site.BaseURL
+	if baseURL != "" {
+		if !strings.HasPrefix(baseURL, "/") {
+			baseURL = "/" + baseURL
+		}
+		if !strings.HasSuffix(baseURL, "/") {
+			baseURL = baseURL + "/"
+		}
+		siteURL = siteURL + baseURL
+	}
+
 	rss := RSS{
 		Version:      "2.0",
 		XmlnsContent: "http://purl.org/rss/1.0/modules/content/",

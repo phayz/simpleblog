@@ -10,7 +10,19 @@
     async function loadIndex() {
         if (searchIndex) return;
         try {
-            const response = await fetch('/search.json');
+            // Build base URL from the stylesheet link
+            var baseURL = '';
+            var linkEl = document.getElementById('theme-stylesheet');
+            if (linkEl) {
+                var href = linkEl.getAttribute('href');
+                // Extract base path from stylesheet href (e.g., /myblog/themes/light.css -> /myblog/)
+                var match = href.match(/^(\/[^\/]*\/)/);
+                if (match) {
+                    baseURL = match[1];
+                }
+            }
+            var searchPath = baseURL ? baseURL + 'search.json' : 'search.json';
+            const response = await fetch(searchPath);
             searchIndex = await response.json();
         } catch (e) {
             console.error('Failed to load search index:', e);

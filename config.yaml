@@ -1,9 +1,10 @@
 site:
+  base_url: "/myblog"
   title: "My Blog"
   description: "A simple static blog built with Go"
-  url: "http://localhost:8080"
+  url: "http://localhost:3020"
   author: "Russell Dickenson"
-  favicon: "/static/favicon.ico"
+  favicon: "static/favicon.ico"
 
 build:
   content_dir: "content/posts"
