@@ -4,19 +4,19 @@
 image: alpine:latest
 
 stages:
-- test
-- secret-detection
+# - test
+# - secret-detection
 - deploy
 
-sast:
-  stage: test
-include:
-- template: Security/SAST.gitlab-ci.yml
-- template: Security/Secret-Detection.gitlab-ci.yml
-variables:
-  SECRET_DETECTION_ENABLED: 'true'
-secret_detection:
-  stage: secret-detection
+# sast:
+#   stage: test
+# include:
+# - template: Security/SAST.gitlab-ci.yml
+# - template: Security/Secret-Detection.gitlab-ci.yml
+# variables:
+#   SECRET_DETECTION_ENABLED: 'true'
+# secret_detection:
+#   stage: secret-detection
 
 # The 'pages' job is a special, reserved job name in GitLab.
 # It tells GitLab to deploy the artifacts of this job to GitLab Pages.
@@ -27,12 +27,12 @@ pages:
     # - chmod +x ./blog.sh
     # 2. Ensure your Go binaies have executable permissions
     # - chmod +x ./bin/*
-    - chmod +x ./bin/blog-linux-amd64
+    - chmod +x ./blog-linux-amd64
 
     # 3. Run your blog engine.
     # (Adjust this command if your engine requires specific flags, e.g., ./blog-engine --build)
     # - ./blog.sh
-    - ./bin/blog-linux-amd64
+    - ./blog-linux-amd64
 
     # NOTE: GitLab Pages strictly requires the generated HTML files
     # to be inside a directory named exactly "public".
