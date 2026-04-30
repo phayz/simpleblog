@@ -20,11 +20,20 @@
         return document.getElementById('theme-stylesheet');
     }
 
+    function getBaseURL() {
+        var metaEl = document.querySelector('meta[name="myblog-base-url"]');
+        if (metaEl) {
+            return metaEl.getAttribute('content') || '/';
+        }
+        return '/';
+    }
+
     function setTheme(theme) {
         var link = getStylesheetLink();
         if (link) {
             var href = link.getAttribute('href');
-            var newHref = theme === THEME_DARK ? '/themes/dark.css' : '/themes/light.css';
+            var baseURL = getBaseURL();
+            var newHref = theme === THEME_DARK ? baseURL + 'themes/dark.css' : baseURL + 'themes/light.css';
             if (href !== newHref) {
                 link.setAttribute('href', newHref);
             }
