@@ -133,7 +133,7 @@ body {
 .main-layout {
     display: flex;
     gap: 40px;
-    padding: 40px 0;
+    padding: 20px 0;
     min-height: 60vh;
 }
 
@@ -195,7 +195,7 @@ body {
 }
 
 .post {
-    padding: 20px;
+    padding: 0px;
 }
 
 .post-header h1 {
