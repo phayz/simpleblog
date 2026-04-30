@@ -58,8 +58,8 @@
         const baseURL = getBaseURL();
         searchResults.innerHTML = results.map(post => `
             <a href="${baseURL}posts/${post.slug}.html">
-                <strong>${escapeHTML(post.title)}</strong>
-                <small>${formatDate(post.date)}</small>
+                <span class="search-result-title">${escapeHTML(post.title)}</span>
+                <span class="search-result-date">${formatDate(post.date)}</span>
             </a>
         `).join('');
     }

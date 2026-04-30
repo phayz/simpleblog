@@ -9,7 +9,7 @@
     {{end}}
 
     {{if and .Site.Sidebar.ShowTags .Tags}}
-    <section class="tag-cloud">
+    <section class="tag-cloud sidebar-tags">
         <h3>Tags</h3>
         <div class="tags">
             {{range $tag, $count := .Tags}}
