@@ -1,6 +1,6 @@
 site:
-  base_url: "/myblog"
-  # base_url: ""
+  base_url: "/"
+  # base_url: "/myblog"
   title: "My Blog"
   description: "A simple static blog built with Go"
   url: "http://localhost:3020"

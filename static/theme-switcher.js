@@ -24,7 +24,7 @@
         var link = getStylesheetLink();
         if (link) {
             var href = link.getAttribute('href');
-            var newHref = theme === THEME_DARK ? 'themes/dark.css' : 'themes/light.css';
+            var newHref = theme === THEME_DARK ? '/themes/dark.css' : '/themes/light.css';
             if (href !== newHref) {
                 link.setAttribute('href', newHref);
             }

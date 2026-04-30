@@ -15,14 +15,14 @@ import (
 )
 
 type Generator struct {
-	cfg      *config.Config
-	posts    []content.Post
+	cfg       *config.Config
+	posts     []content.Post
 	templates *template.Template
-	funcMap  template.FuncMap
+	funcMap   template.FuncMap
 }
 
 type PageData struct {
-	Site           *config.Config
+	Site          *config.Config
 	Posts         []content.Post
 	Post          *content.Post
 	Tags          map[string]int
@@ -37,6 +37,7 @@ type PageData struct {
 	NextLink      string
 	HasPrev       bool
 	HasNext       bool
+	CanonicalPath string
 }
 
 func New(cfg *config.Config) *Generator {
@@ -73,24 +74,20 @@ func New(cfg *config.Config) *Generator {
 		return p.Title != ""
 	}
 	g.funcMap["baseURL"] = func() string {
-		url := g.cfg.Site.BaseURL
-		if url == "" {
-			return "/"
-		}
-		if !strings.HasPrefix(url, "/") {
-			url = "/" + url
-		}
-		if !strings.HasSuffix(url, "/") {
-			url = url + "/"
-		}
-		return url
+		return g.cfg.BaseURL()
+	}
+	g.funcMap["relURL"] = func(resourcePath string) string {
+		return g.cfg.RelURL(resourcePath)
+	}
+	g.funcMap["absURL"] = func(resourcePath string) string {
+		return g.cfg.AbsURL(resourcePath)
 	}
 
 	return g
 }
 
 func (g *Generator) LoadTemplates() error {
-	themePath := "themes"
+	themePath := g.cfg.ResolveProjectPath("themes")
 
 	pattern := themePath + "/*.html"
 	files, err := filepath.Glob(pattern)
@@ -183,7 +180,7 @@ func (g *Generator) Generate(posts []content.Post) error {
 }
 
 func (g *Generator) copyStatic() error {
-	staticSrc := "static"
+	staticSrc := g.cfg.ResolveProjectPath("static")
 	staticDst := filepath.Join(g.cfg.OutputPath(), "static")
 
 	if err := os.MkdirAll(staticDst, 0755); err != nil {
@@ -198,7 +195,7 @@ func (g *Generator) copyStatic() error {
 	}
 
 	// Copy light theme CSS
-	lightCSSPath := filepath.Join("themes", g.cfg.Themes.Light+".css")
+	lightCSSPath := filepath.Join(g.cfg.ResolveProjectPath("themes"), g.cfg.Themes.Light+".css")
 	themesDst := filepath.Join(g.cfg.OutputPath(), "themes")
 	if err := os.MkdirAll(themesDst, 0755); err != nil {
 		return err
@@ -213,7 +210,7 @@ func (g *Generator) copyStatic() error {
 	}
 
 	// Copy dark theme CSS
-	darkCSSPath := filepath.Join("themes", g.cfg.Themes.Dark+".css")
+	darkCSSPath := filepath.Join(g.cfg.ResolveProjectPath("themes"), g.cfg.Themes.Dark+".css")
 	if data, err := os.ReadFile(darkCSSPath); err == nil {
 		darkDst := filepath.Join(themesDst, "dark.css")
 		if err := os.WriteFile(darkDst, data, 0644); err != nil {
@@ -258,18 +255,18 @@ func (g *Generator) buildPageData() PageData {
 	sidebarLeft := g.cfg.Sidebar.Position == "left"
 
 	return PageData{
-		Site:           g.cfg,
-		Posts:          published,
-		Tags:           tags,
-		RecentPosts:    recent,
-		SidebarLeft:    sidebarLeft,
+		Site:          g.cfg,
+		Posts:         published,
+		Tags:          tags,
+		RecentPosts:   recent,
+		SidebarLeft:   sidebarLeft,
 		SearchEnabled: g.cfg.Features.Search,
-		CurrentPage:    1,
-		TotalPages:     1,
-		PrevLink:       "",
-		NextLink:       "",
-		HasPrev:        false,
-		HasNext:        false,
+		CurrentPage:   1,
+		TotalPages:    1,
+		PrevLink:      "",
+		NextLink:      "",
+		HasPrev:       false,
+		HasNext:       false,
 	}
 }
 
@@ -279,14 +276,20 @@ func (g *Generator) generateIndex(data PageData, page int, totalPages int) error
 
 	if data.HasPrev {
 		if page == 2 {
-			data.PrevLink = "/index.html"
+			data.PrevLink = g.cfg.RelURL("")
 		} else {
-			data.PrevLink = fmt.Sprintf("/page/%d/index.html", page-1)
+			data.PrevLink = g.cfg.RelURL(fmt.Sprintf("page/%d/index.html", page-1))
 		}
 	}
 
 	if data.HasNext {
-		data.NextLink = fmt.Sprintf("/page/%d/index.html", page+1)
+		data.NextLink = g.cfg.RelURL(fmt.Sprintf("page/%d/index.html", page+1))
+	}
+
+	if page == 1 {
+		data.CanonicalPath = ""
+	} else {
+		data.CanonicalPath = fmt.Sprintf("page/%d/index.html", page)
 	}
 
 	output := "index.html"
@@ -300,6 +303,7 @@ func (g *Generator) generateIndex(data PageData, page int, totalPages int) error
 func (g *Generator) generatePost(post content.Post, data PageData) error {
 	data.Post = &post
 	data.Content = template.HTML(post.HTML)
+	data.CanonicalPath = filepath.Join("posts", post.Slug+".html")
 
 	filename := filepath.Join("posts", post.Slug+".html")
 
@@ -323,8 +327,10 @@ func (g *Generator) generateTagPages(data PageData) error {
 		tagData := data
 		tagData.Posts = tagPosts
 		tagData.TagName = tag
+		tagSlug := slugify(tag)
+		tagData.CanonicalPath = filepath.Join("tags", tagSlug+".html")
 
-		tagFile := tag + ".html"
+		tagFile := tagSlug + ".html"
 		if err := g.renderTemplate("tag", tagData, "tags/"+tagFile); err != nil {
 			fmt.Fprintf(os.Stderr, "Warning: failed to generate tag page for %s: %v\n", tag, err)
 		}
@@ -417,4 +423,8 @@ func escapeHTML(s string) string {
 		}
 	}
 	return buf.String()
+}
+
+func slugify(s string) string {
+	return strings.ToLower(strings.ReplaceAll(strings.TrimSpace(s), " ", "-"))
 }

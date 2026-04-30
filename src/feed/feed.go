@@ -5,7 +5,6 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
-	"strings"
 	"time"
 
 	"myblog/config"
@@ -13,10 +12,10 @@ import (
 )
 
 type RSS struct {
-	XMLName      xml.Name  `xml:"rss"`
-	Version      string    `xml:"version,attr"`
-	XmlnsContent string    `xml:"xmlns:content,attr"`
-	Channel      Channel   `xml:"channel"`
+	XMLName      xml.Name `xml:"rss"`
+	Version      string   `xml:"version,attr"`
+	XmlnsContent string   `xml:"xmlns:content,attr"`
+	Channel      Channel  `xml:"channel"`
 }
 
 type Channel struct {
@@ -24,18 +23,18 @@ type Channel struct {
 	Link        string    `xml:"link"`
 	Description string    `xml:"description"`
 	Language    string    `xml:"language"`
-	LastBuild  time.Time `xml:"lastBuildDate"`
+	LastBuild   time.Time `xml:"lastBuildDate"`
 	Items       []Item    `xml:"item"`
 }
 
 type Item struct {
-	Title       string    `xml:"title"`
-	Link        string    `xml:"link"`
-	Guid        string    `xml:"guid"`
-	PubDate     string    `xml:"pubDate"`
-	Description string    `xml:"description"`
-	Content     string    `xml:"-"`
-	Tags        []string  `xml:"category"`
+	Title       string   `xml:"title"`
+	Link        string   `xml:"link"`
+	Guid        string   `xml:"guid"`
+	PubDate     string   `xml:"pubDate"`
+	Description string   `xml:"description"`
+	Content     string   `xml:"-"`
+	Tags        []string `xml:"category"`
 }
 
 func (i Item) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
@@ -55,9 +54,9 @@ func (i Item) MarshalXML(e *xml.Encoder, start xml.StartElement) error {
 type Atom struct {
 	XMLName xml.Name `xml:"feed"`
 	Title   string   `xml:"title"`
-	Link    []Link  `xml:"link"`
-	Updated string  `xml:"updated"`
-	Entries []Entry `xml:"entry"`
+	Link    []Link   `xml:"link"`
+	Updated string   `xml:"updated"`
+	Entries []Entry  `xml:"entry"`
 }
 
 type Link struct {
@@ -66,12 +65,12 @@ type Link struct {
 }
 
 type Entry struct {
-	Title     string   `xml:"title"`
-	Link      []Link  `xml:"link"`
-	ID        string   `xml:"id"`
-	Updated   string   `xml:"updated"`
-	Summary   string   `xml:"summary"`
-	Content   string   `xml:"content"`
+	Title      string     `xml:"title"`
+	Link       []Link     `xml:"link"`
+	ID         string     `xml:"id"`
+	Updated    string     `xml:"updated"`
+	Summary    string     `xml:"summary"`
+	Content    string     `xml:"content"`
 	Categories []Category `xml:"category"`
 }
 
@@ -82,22 +81,7 @@ type Category struct {
 func Generate(posts []content.Post, cfg *config.Config, outputDir string) error {
 	sort.Sort(content.ByDate(posts))
 
-	siteURL := cfg.Site.URL
-	if !strings.HasSuffix(siteURL, "/") {
-		siteURL += "/"
-	}
-
-	// Add base URL prefix for subdirectory deployment
-	baseURL := cfg.Site.BaseURL
-	if baseURL != "" {
-		if !strings.HasPrefix(baseURL, "/") {
-			baseURL = "/" + baseURL
-		}
-		if !strings.HasSuffix(baseURL, "/") {
-			baseURL = baseURL + "/"
-		}
-		siteURL = siteURL + baseURL
-	}
+	siteURL := cfg.AbsURL("")
 
 	rss := RSS{
 		Version:      "2.0",
@@ -107,7 +91,7 @@ func Generate(posts []content.Post, cfg *config.Config, outputDir string) error 
 			Link:        siteURL,
 			Description: cfg.Site.Description,
 			Language:    "en-us",
-			LastBuild:  time.Now(),
+			LastBuild:   time.Now(),
 		},
 	}
 
@@ -119,12 +103,12 @@ func Generate(posts []content.Post, cfg *config.Config, outputDir string) error 
 
 		item := Item{
 			Title:       p.Title,
-			Link:        siteURL + "posts/" + p.Slug + ".html",
-			Guid:        siteURL + "posts/" + p.Slug + ".html",
-			PubDate:    p.Date.Format(time.RFC1123),
+			Link:        cfg.AbsURL("posts/" + p.Slug + ".html"),
+			Guid:        cfg.AbsURL("posts/" + p.Slug + ".html"),
+			PubDate:     p.Date.Format(time.RFC1123),
 			Description: p.Description,
-			Content:    p.HTML,
-			Tags:       p.Tags,
+			Content:     p.HTML,
+			Tags:        p.Tags,
 		}
 		items = append(items, item)
 	}
@@ -161,12 +145,12 @@ func Generate(posts []content.Post, cfg *config.Config, outputDir string) error 
 		}
 
 		entry := Entry{
-			Title:   p.Title,
-			Link:    []Link{{Rel: "alternate", Href: siteURL + "posts/" + p.Slug + ".html"}},
-			ID:      siteURL + "posts/" + p.Slug + ".html",
-			Updated: p.Date.Format(time.RFC3339),
-			Summary: p.Description,
-			Content: p.HTML,
+			Title:      p.Title,
+			Link:       []Link{{Rel: "alternate", Href: cfg.AbsURL("posts/" + p.Slug + ".html")}},
+			ID:         cfg.AbsURL("posts/" + p.Slug + ".html"),
+			Updated:    p.Date.Format(time.RFC3339),
+			Summary:    p.Description,
+			Content:    p.HTML,
 			Categories: categories,
 		}
 		atom.Entries = append(atom.Entries, entry)

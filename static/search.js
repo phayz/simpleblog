@@ -10,17 +10,7 @@
     async function loadIndex() {
         if (searchIndex) return;
         try {
-            // Build base URL from the stylesheet link
-            var baseURL = '';
-            var linkEl = document.getElementById('theme-stylesheet');
-            if (linkEl) {
-                var href = linkEl.getAttribute('href');
-                // Extract base path from stylesheet href (e.g., /myblog/themes/light.css -> /myblog/)
-                var match = href.match(/^(\/[^\/]*\/)/);
-                if (match) {
-                    baseURL = match[1];
-                }
-            }
+            var baseURL = getBaseURL();
             var searchPath = baseURL ? baseURL + 'search.json' : 'search.json';
             const response = await fetch(searchPath);
             searchIndex = await response.json();
@@ -40,6 +30,14 @@
         return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
     }
 
+    function getBaseURL() {
+        var metaEl = document.querySelector('meta[name="myblog-base-url"]');
+        if (metaEl) {
+            return metaEl.getAttribute('content') || '/';
+        }
+        return '/';
+    }
+
     function search(query) {
         if (!searchIndex || !query.trim()) {
             searchResults.innerHTML = '';
@@ -57,8 +55,9 @@
             return;
         }
 
+        const baseURL = getBaseURL();
         searchResults.innerHTML = results.map(post => `
-            <a href="/posts/${post.slug}.html">
+            <a href="${baseURL}posts/${post.slug}.html">
                 <strong>${escapeHTML(post.title)}</strong>
                 <small>${formatDate(post.date)}</small>
             </a>

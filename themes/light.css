@@ -411,6 +411,13 @@ body {
     font-size: 0.9em;
 }
 
+.tag-heading {
+    display: inline-block;
+    border-bottom: 3px solid var(--link-color);
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
 @media (max-width: 768px) {
     .main-layout {
         flex-direction: column;

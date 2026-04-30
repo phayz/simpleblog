@@ -32,7 +32,7 @@ pages:
     # 3. Run your blog engine.
     # (Adjust this command if your engine requires specific flags, e.g., ./blog-engine --build)
     # - ./blog.sh
-    - ./blog-linux-amd64
+    - ./blog-linux-amd64 -config config.gitlab.yaml
 
     # NOTE: GitLab Pages strictly requires the generated HTML files
     # to be inside a directory named exactly "public".

@@ -63,7 +63,7 @@ func run() error {
 
 	if buildOnly || serveFlag {
 		parser := content.NewParser()
-		posts, err := parser.ParseDir(cfg.Build.ContentDir)
+		posts, err := parser.ParseDir(cfg.ResolveProjectPath(cfg.Build.ContentDir))
 		if err != nil {
 			return fmt.Errorf("failed to parse posts: %w", err)
 		}
@@ -80,13 +80,13 @@ func run() error {
 		}
 
 		if cfg.Features.Search {
-			if err := search.BuildIndex(posts, cfg.Build.OutputDir); err != nil {
+			if err := search.BuildIndex(posts, cfg.OutputPath()); err != nil {
 				log.Printf("Warning: failed to build search index: %v", err)
 			}
 		}
 
 		if cfg.Features.RSS {
-			if err := feed.Generate(posts, cfg, cfg.Build.OutputDir); err != nil {
+			if err := feed.Generate(posts, cfg, cfg.OutputPath()); err != nil {
 				log.Printf("Warning: failed to generate feeds: %v", err)
 			}
 		}
@@ -100,11 +100,11 @@ func run() error {
 			seconds := int(elapsed.Seconds())
 			log.Printf("Blog generated in %d s", seconds)
 		}
-		log.Printf("Blog generated in directory `%s`", cfg.Build.OutputDir)
+		log.Printf("Blog generated in directory `%s`", cfg.OutputPath())
 	}
 
 	if serveFlag {
-		return serve(cfg.Build.OutputDir, port)
+		return serve(cfg.OutputPath(), port)
 	}
 
 	return nil

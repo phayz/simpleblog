@@ -13,7 +13,7 @@
         <h3>Tags</h3>
         <div class="tags">
             {{range $tag, $count := .Tags}}
-            <a href="{{baseURL}}tags/{{$tag | urlize}}.html" class="tag">{{$tag}}</a>
+            <a href="{{relURL (printf "tags/%s.html" ($tag | urlize))}}" class="tag">{{$tag}}</a>
             {{end}}
         </div>
     </section>
@@ -24,7 +24,7 @@
         <h3>Recent Posts</h3>
         <ul>
             {{range .RecentPosts}}
-            <li><a href="{{baseURL}}posts/{{.Slug}}.html">{{.Title}}</a></li>
+            <li><a href="{{relURL (printf "posts/%s.html" .Slug)}}">{{.Title}}</a></li>
             {{end}}
         </ul>
     </section>
