@@ -14,6 +14,17 @@
             var searchPath = baseURL ? baseURL + 'search.json' : 'search.json';
             const response = await fetch(searchPath);
             searchIndex = await response.json();
+            
+            // Pre-compute lowercased search strings to avoid repeating work on keystrokes
+            if (searchIndex && Array.isArray(searchIndex.posts)) {
+                searchIndex.posts.forEach(post => {
+                    post._searchText = (
+                        (post.title || '') + ' ' + 
+                        (post.description || '') + ' ' + 
+                        (Array.isArray(post.tags) ? post.tags.join(' ') : '')
+                    ).toLowerCase();
+                });
+            }
         } catch (e) {
             console.error('Failed to load search index:', e);
         }
@@ -46,7 +57,7 @@
 
         const terms = query.toLowerCase().split(/\s+/);
         const results = searchIndex.posts.filter(post => {
-            const text = (post.title + ' ' + post.description + ' ' + post.tags.join(' ')).toLowerCase();
+            const text = post._searchText || '';
             return terms.every(term => text.includes(term));
         }).slice(0, 10);
 
