@@ -1,6 +1,10 @@
 package config
 
-import "testing"
+import (
+	"os"
+	"path/filepath"
+	"testing"
+)
 
 func TestValidateNormalizesRelativeAndAbsoluteURLs(t *testing.T) {
 	cfg := &Config{
@@ -53,5 +57,29 @@ func TestResolveProjectPathUsesConfigDirectory(t *testing.T) {
 
 	if got, want := cfg.ResolveProjectPath("content/posts"), "/tmp/myblog/content/posts"; got != want {
 		t.Fatalf("ResolveProjectPath() = %q, want %q", got, want)
+	}
+}
+
+func TestLoadFindsConfigInParentDirectory(t *testing.T) {
+	root := t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, "config.yaml"), []byte("site:\n  title: Parent Config\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	srcDir := filepath.Join(root, "src")
+	if err := os.Mkdir(srcDir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(srcDir)
+
+	cfg, err := Load("config.yaml")
+	if err != nil {
+		t.Fatalf("Load() error = %v", err)
+	}
+
+	if got, want := cfg.Site.Title, "Parent Config"; got != want {
+		t.Fatalf("Site.Title = %q, want %q", got, want)
+	}
+	if got, want := cfg.RootDir, root; got != want {
+		t.Fatalf("RootDir = %q, want %q", got, want)
 	}
 }

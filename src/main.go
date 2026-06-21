@@ -96,9 +96,11 @@ func run() error {
 			minutes := int(elapsed.Minutes())
 			seconds := int(elapsed.Seconds()) % 60
 			log.Printf("Blog generated in %d m %d s", minutes, seconds)
-		} else {
+		} else if elapsed.Seconds() >= 1 {
 			seconds := int(elapsed.Seconds())
 			log.Printf("Blog generated in %d s", seconds)
+		} else {
+			log.Printf("Blog generated in %v", elapsed)
 		}
 		log.Printf("Blog generated in directory `%s`", cfg.OutputPath())
 	}

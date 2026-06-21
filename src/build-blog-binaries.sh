@@ -25,7 +25,8 @@ for PLATFORM in "${PLATFORMS[@]}"; do
 
     # GOOS and GOARCH tell the Go compiler what to target
     # CGO_ENABLED=0 ensures a static binary for better portability
-    env CGO_ENABLED=0 GOOS=$OS GOARCH=$ARCH go build -o "$OUTPUT_FILE" main.go
+    # -ldflags="-s -w" strips debug information and symbols to reduce binary size
+    env CGO_ENABLED=0 GOOS=$OS GOARCH=$ARCH go build -ldflags="-s -w" -o "$OUTPUT_FILE" main.go
 
     if [ $? -eq 0 ]; then
         echo "Successfully built: $OUTPUT_FILE"

@@ -103,15 +103,15 @@ func (g *Generator) LoadTemplates() error {
 	for _, file := range files {
 		data, err := os.ReadFile(file)
 		if err != nil {
-			continue
+			return fmt.Errorf("read template %s: %w", file, err)
 		}
 		clone, err := tmpl.Clone()
 		if err != nil {
-			continue
+			return fmt.Errorf("clone templates before %s: %w", file, err)
 		}
 		clone, err = clone.Parse(string(data))
 		if err != nil {
-			continue
+			return fmt.Errorf("parse template %s: %w", file, err)
 		}
 		tmpl = clone
 	}
@@ -168,7 +168,7 @@ func (g *Generator) Generate(posts []content.Post) error {
 			continue
 		}
 		if err := g.generatePost(post, data); err != nil {
-			continue
+			return fmt.Errorf("generate post %s: %w", post.Slug, err)
 		}
 	}
 
@@ -332,7 +332,7 @@ func (g *Generator) generateTagPages(data PageData) error {
 
 		tagFile := tagSlug + ".html"
 		if err := g.renderTemplate("tag", tagData, "tags/"+tagFile); err != nil {
-			fmt.Fprintf(os.Stderr, "Warning: failed to generate tag page for %s: %v\n", tag, err)
+			return fmt.Errorf("generate tag page %s: %w", tag, err)
 		}
 	}
 

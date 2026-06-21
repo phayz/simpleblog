@@ -15,13 +15,13 @@ import (
 
 type Post struct {
 	Slug        string    `json:"slug"`
-	Title      string    `json:"title"`
-	Date       time.Time `json:"date"`
-	Tags       []string  `json:"tags"`
-	Description string  `json:"description"`
-	Draft      bool      `json:"draft"`
-	Content    string   `json:"content"`
-	HTML       string   `json:"html"`
+	Title       string    `json:"title"`
+	Date        time.Time `json:"date"`
+	Tags        []string  `json:"tags"`
+	Description string    `json:"description"`
+	Draft       bool      `json:"draft"`
+	Content     string    `json:"content"`
+	HTML        string    `json:"html"`
 }
 
 type ByDate []Post
@@ -138,7 +138,7 @@ func (p *Parser) ParseDir(dir string) ([]Post, error) {
 		path := filepath.Join(dir, entry.Name())
 		post, err := p.ParseFile(path)
 		if err != nil {
-			continue
+			return nil, fmt.Errorf("parse post %s: %w", path, err)
 		}
 
 		if post.Title == "" {
@@ -146,7 +146,10 @@ func (p *Parser) ParseDir(dir string) ([]Post, error) {
 		}
 
 		if post.Date.IsZero() {
-			info, _ := os.Stat(path)
+			info, err := os.Stat(path)
+			if err != nil {
+				return nil, fmt.Errorf("stat post %s: %w", path, err)
+			}
 			post.Date = info.ModTime()
 		}
 

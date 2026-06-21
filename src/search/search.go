@@ -16,11 +16,11 @@ type SearchIndex struct {
 
 type SearchPost struct {
 	Slug        string   `json:"slug"`
-	Title      string   `json:"title"`
-	Date       string   `json:"date"`
-	Tags       []string `json:"tags"`
-	Description string  `json:"description"`
-	Content    string   `json:"content"`
+	Title       string   `json:"title"`
+	Date        string   `json:"date"`
+	Tags        []string `json:"tags"`
+	Description string   `json:"description"`
+	Content     string   `json:"content"`
 }
 
 func BuildIndex(posts []content.Post, outputDir string) error {
@@ -33,11 +33,11 @@ func BuildIndex(posts []content.Post, outputDir string) error {
 
 		idx = append(idx, SearchPost{
 			Slug:        p.Slug,
-			Title:      p.Title,
-			Date:       p.Date.Format("2006-01-02"),
-			Tags:       p.Tags,
+			Title:       p.Title,
+			Date:        p.Date.Format("2006-01-02"),
+			Tags:        p.Tags,
 			Description: p.Description,
-			Content:    stripHTML(p.HTML),
+			Content:     stripHTML(p.HTML),
 		})
 	}
 
@@ -52,30 +52,44 @@ func BuildIndex(posts []content.Post, outputDir string) error {
 
 func stripHTML(s string) string {
 	var buf strings.Builder
+	buf.Grow(len(s))
 	inTag := false
+	inSpace := true // Start with true to avoid leading space
 
-	for _, c := range s {
-		switch c {
-		case '<':
+	for _, r := range s {
+		if r == '<' {
 			inTag = true
-		case '>':
+			continue
+		}
+		if r == '>' {
 			inTag = false
-		case '\n', '\r':
-			buf.WriteByte(' ')
-		default:
-			if !inTag {
-				buf.WriteRune(c)
+			continue
+		}
+		if inTag {
+			continue
+		}
+
+		if r == ' ' || r == '\t' || r == '\n' || r == '\r' {
+			if !inSpace {
+				buf.WriteByte(' ')
+				inSpace = true
 			}
+		} else {
+			buf.WriteRune(r)
+			inSpace = false
 		}
 	}
 
-	return strings.Join(strings.Fields(buf.String()), " ")
+	res := buf.String()
+	if len(res) > 0 && res[len(res)-1] == ' ' {
+		res = res[:len(res)-1]
+	}
+	return res
 }
 
 type Filter struct {
-	Query  string
-	Posts  []content.Post
-	 results []content.Post
+	Posts       []content.Post
+	searchTexts []string
 }
 
 func NewFilter(posts []content.Post) *Filter {
@@ -87,8 +101,14 @@ func NewFilter(posts []content.Post) *Filter {
 	}
 	sort.Sort(content.ByDate(published))
 
+	searchTexts := make([]string, len(published))
+	for i, p := range published {
+		searchTexts[i] = strings.ToLower(p.Title + " " + p.Description + " " + strings.Join(p.Tags, " "))
+	}
+
 	return &Filter{
-		Posts: published,
+		Posts:       published,
+		searchTexts: searchTexts,
 	}
 }
 
@@ -101,8 +121,8 @@ func (f *Filter) Search(query string) []content.Post {
 	var results []content.Post
 	terms := strings.Fields(query)
 
-	for _, p := range f.Posts {
-		text := strings.ToLower(p.Title + " " + p.Description + " " + strings.Join(p.Tags, " "))
+	for i, p := range f.Posts {
+		text := f.searchTexts[i]
 		match := true
 		for _, term := range terms {
 			if !strings.Contains(text, term) {

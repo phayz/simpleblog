@@ -85,9 +85,10 @@ func Default() *Config {
 
 func Load(path string) (*Config, error) {
 	cfg := Default()
-	cfg.RootDir = resolveRootDir(path)
+	configPath := resolveConfigPath(path)
+	cfg.RootDir = resolveRootDir(configPath)
 
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(configPath)
 	if err != nil {
 		if os.IsNotExist(err) {
 			return cfg, nil
@@ -247,4 +248,32 @@ func resolveRootDir(configPath string) string {
 		return filepath.Dir(configPath)
 	}
 	return filepath.Dir(absPath)
+}
+
+func resolveConfigPath(configPath string) string {
+	if configPath == "" || filepath.IsAbs(configPath) {
+		return configPath
+	}
+
+	if _, err := os.Stat(configPath); err == nil {
+		return configPath
+	}
+
+	wd, err := os.Getwd()
+	if err != nil {
+		return configPath
+	}
+
+	for {
+		candidate := filepath.Join(wd, configPath)
+		if _, err := os.Stat(candidate); err == nil {
+			return candidate
+		}
+
+		parent := filepath.Dir(wd)
+		if parent == wd {
+			return configPath
+		}
+		wd = parent
+	}
 }
