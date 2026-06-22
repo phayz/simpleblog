@@ -1,10 +1,10 @@
 :root {
-    --bg: #0d1117;
-    --bg-alt: #161b22;
-    --text: #c9d1d9;
+    --bg-color: #0d1117;
+    --header-bg: #161b22;
+    --text-color: #c9d1d9;
     --text-muted: #8b949e;
-    --accent: #58a6ff;
-    --border: #30363d;
+    --link-color: #58a6ff;
+    --border-color: #30363d;
     --code-bg: #1f2428;
     --tag-bg: #21262d;
 }
@@ -18,12 +18,12 @@
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.7;
-    color: var(--text);
-    background: var(--bg);
+    color: var(--text-color);
+    background: var(--bg-color);
 }
 
 a {
-    color: var(--accent);
+    color: var(--link-color);
     text-decoration: none;
 }
 
@@ -43,7 +43,7 @@ a:hover {
     justify-content: space-between;
     align-items: center;
     padding: 20px 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .header-title {
@@ -81,28 +81,16 @@ a:hover {
     margin-left: auto;
 }
 
-.site-header h1 {
-    font-size: 1.8em;
-    margin: 0;
-}
 
-.site-header p {
-    color: var(--text-muted);
-    margin: 0;
-}
-
-.site-description {
-    color: var(--text-muted);
-}
 
 .site-header a {
     text-decoration: none;
-    color: var(--text);
+    color: var(--text-color);
 }
 
 #theme-toggle, #sidebar-toggle {
-    background: var(--bg-alt);
-    border: 1px solid var(--border);
+    background: var(--header-bg);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     width: 40px;
     height: 40px;
@@ -111,7 +99,7 @@ a:hover {
     align-items: center;
     justify-content: center;
     transition: all 0.2s;
-    color: var(--text);
+    color: var(--text-color);
     padding: 0;
 }
 
@@ -122,7 +110,7 @@ a:hover {
 }
 
 #theme-toggle:hover, #sidebar-toggle:hover {
-    background: var(--border);
+    background: var(--border-color);
     transform: translateY(-2px);
 }
 
@@ -130,7 +118,7 @@ a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--text);
+    color: var(--text-color);
     text-decoration: none;
 }
 
@@ -208,9 +196,9 @@ a:hover {
     transform: translateY(-50%);
     width: 18px;
     height: 64px;
-    border: 1px solid var(--border);
-    background: var(--bg-alt);
-    color: var(--text);
+    border: 1px solid var(--border-color);
+    background: var(--header-bg);
+    color: var(--text-color);
     border-radius: 999px;
     align-items: center;
     justify-content: center;
@@ -230,7 +218,7 @@ a:hover {
 }
 
 .sidebar-edge-handle:hover {
-    background: var(--border);
+    background: var(--border-color);
 }
 
 .sidebar-edge-handle-icon {
@@ -244,15 +232,15 @@ a:hover {
 .sidebar-content section {
     margin-bottom: 30px;
     padding: 20px;
-    background: var(--bg-alt);
-    border: 1px solid var(--border);
+    background: var(--header-bg);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
 }
 
 .sidebar h3 {
     margin-bottom: 15px;
     font-size: 1.1em;
-    border-bottom: 2px solid var(--accent);
+    border-bottom: 2px solid var(--link-color);
     padding-bottom: 5px;
     display: inline-block;
 }
@@ -295,7 +283,7 @@ a:hover {
 }
 
 .post-content a {
-    color: var(--accent);
+    color: var(--link-color);
 }
 
 .post-content code {
@@ -319,7 +307,7 @@ a:hover {
 }
 
 .post-content blockquote {
-    border-left: 4px solid var(--accent);
+    border-left: 4px solid var(--link-color);
     padding-left: 20px;
     margin: 1em 0;
     color: var(--text-muted);
@@ -340,7 +328,7 @@ a:hover {
 .post-preview {
     margin-bottom: 40px;
     padding-bottom: 20px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .post-preview:last-child {
@@ -354,15 +342,15 @@ a:hover {
 
 .post-preview a {
     text-decoration: none;
-    color: var(--text);
+    color: var(--text-color);
 }
 
 .post-preview a:hover {
-    color: var(--accent);
+    color: var(--link-color);
 }
 
 .post-preview .tag:hover {
-    color: var(--bg);
+    color: var(--bg-color);
 }
 
 .tag {
@@ -373,12 +361,12 @@ a:hover {
     font-size: 0.85em;
     margin: 2px;
     text-decoration: none;
-    color: var(--text);
+    color: var(--text-color);
 }
 
 .tag:hover {
-    background: var(--accent);
-    color: var(--bg);
+    background: var(--link-color);
+    color: var(--bg-color);
 }
 
 .tags {
@@ -409,20 +397,20 @@ a:hover {
 
 .recent-posts a {
     text-decoration: none;
-    color: var(--text);
+    color: var(--text-color);
 }
 
 .recent-posts a:hover {
-    color: var(--accent);
+    color: var(--link-color);
 }
 
 .search input {
     width: 100%;
     padding: 10px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-color);
     border-radius: 5px;
-    background: var(--bg);
-    color: var(--text);
+    background: var(--bg-color);
+    color: var(--text-color);
     font-size: 1em;
 }
 
@@ -436,9 +424,9 @@ a:hover {
     align-items: flex-start;
     gap: 4px;
     padding: 8px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-color);
     text-decoration: none;
-    color: var(--text);
+    color: var(--text-color);
 }
 
 .search-result-title {
@@ -453,12 +441,12 @@ a:hover {
 }
 
 #search-results a:hover {
-    background: var(--bg-alt);
+    background: var(--header-bg);
 }
 
 .site-footer {
     padding: 30px 0;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--border-color);
     text-align: center;
     color: var(--text-muted);
     font-size: 0.9em;
@@ -470,21 +458,21 @@ a:hover {
     align-items: center;
     margin-top: 40px;
     padding: 20px 0;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--border-color);
 }
 
 .page-link {
     text-decoration: none;
-    color: var(--accent);
+    color: var(--link-color);
     font-weight: bold;
     padding: 8px 16px;
-    border: 1px solid var(--accent);
+    border: 1px solid var(--link-color);
     border-radius: 4px;
     transition: all 0.2s;
 }
 
 .page-link:hover {
-    background: var(--accent);
+    background: var(--link-color);
     color: white;
     text-decoration: none;
 }
@@ -496,7 +484,7 @@ a:hover {
 
 .tag-heading {
     display: inline-block;
-    border-bottom: 3px solid var(--accent);
+    border-bottom: 3px solid var(--link-color);
     padding-bottom: 10px;
     margin-bottom: 30px;
     font-size: 20px;
@@ -534,7 +522,7 @@ a:hover {
         width: min(320px, 85vw);
         max-width: 100%;
         padding: 84px 16px 24px;
-        background: var(--bg);
+        background: var(--bg-color);
         overflow-y: auto;
         z-index: 30;
         opacity: 1;

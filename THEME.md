@@ -1,8 +1,7 @@
 # Theming guide
 
-## Overview
-
-The blog supports light and dark themes that users can toggle. Themes are implemented using CSS files that get swapped at runtime via JavaScript.
+The blog supports a maximum of two color themes - a light theme and a dark theme. The active
+theme can be toggled at runtime by using JavaScript.
 
 ## How it works
 
@@ -10,7 +9,7 @@ The blog supports light and dark themes that users can toggle. Themes are implem
 
 Theme CSS files are located in the `themes/` directory:
 
-```
+```plaintext
 themes/
 ├── layout.html      # Shared HTML templates
 ├── post.html
@@ -114,20 +113,6 @@ The new theme's CSS will be copied to `public/themes/blue.css` and used as the l
 | `--border-color` | Border color |
 | `--code-bg` | Code block background |
 | `--tag-bg` | Tag background |
-
-## Adding more themes
-
-You can have multiple themes beyond just light and dark. For example:
-
-```yaml
-themes:
-  light: "blue"     # Blue-themed light mode
-  dark: "dark"      # Default dark mode
-```
-
-The blog will generate CSS files for both themes at build time:
-- `public/themes/blue.css`
-- `public/themes/dark.css`
 
 ## Best practices
 

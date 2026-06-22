@@ -63,7 +63,7 @@ func (p *Parser) Parse(content, path string) (*Post, error) {
 	if len(lines) < 2 {
 		return &Post{
 			Content: content,
-			Slug:    slugify(filepath.Base(path)),
+			Slug:    Slugify(filepath.Base(path)),
 		}, nil
 	}
 
@@ -80,7 +80,7 @@ func (p *Parser) Parse(content, path string) (*Post, error) {
 	}
 
 	post := &Post{
-		Slug: slugify(filepath.Base(path)),
+		Slug: Slugify(filepath.Base(path)),
 	}
 
 	if title, ok := fmData["title"].(string); ok {
@@ -161,9 +161,10 @@ func (p *Parser) ParseDir(dir string) ([]Post, error) {
 	return posts, nil
 }
 
-func slugify(name string) string {
-	name = strings.TrimSuffix(name, ".md")
-	name = strings.ToLower(name)
-	name = strings.ReplaceAll(name, " ", "-")
-	return name
+func Slugify(s string) string {
+	s = strings.TrimSuffix(s, ".md")
+	s = strings.TrimSpace(s)
+	s = strings.ToLower(s)
+	s = strings.ReplaceAll(s, " ", "-")
+	return s
 }

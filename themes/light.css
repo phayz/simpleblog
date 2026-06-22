@@ -1,6 +1,7 @@
 :root {
     --bg-color: #ffffff;
     --text-color: #333333;
+    --text-muted: #6c757d;
     --link-color: #0066cc;
     --header-bg: #f5f5f5;
     --border-color: #dddddd;
@@ -71,19 +72,7 @@ body {
     margin-left: auto;
 }
 
-.site-header h1 {
-    font-size: 1.8em;
-    margin: 0;
-}
 
-.site-header p {
-    color: var(--text-muted);
-    margin: 0;
-}
-
-.site-description {
-    color: var(--text-muted);
-}
 
 .site-header a {
     text-decoration: none;

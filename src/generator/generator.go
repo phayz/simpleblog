@@ -3,6 +3,7 @@ package generator
 import (
 	"bytes"
 	"fmt"
+	"html"
 	"html/template"
 	"os"
 	"path/filepath"
@@ -58,9 +59,7 @@ func New(cfg *config.Config) *Generator {
 	g.funcMap["html"] = func(s string) template.HTML {
 		return template.HTML(s)
 	}
-	g.funcMap["escape"] = func(s string) string {
-		return escapeHTML(s)
-	}
+	g.funcMap["escape"] = html.EscapeString
 	g.funcMap["urlize"] = func(s string) string {
 		return strings.ToLower(strings.ReplaceAll(s, " ", "-"))
 	}
@@ -105,15 +104,10 @@ func (g *Generator) LoadTemplates() error {
 		if err != nil {
 			return fmt.Errorf("read template %s: %w", file, err)
 		}
-		clone, err := tmpl.Clone()
-		if err != nil {
-			return fmt.Errorf("clone templates before %s: %w", file, err)
-		}
-		clone, err = clone.Parse(string(data))
+		tmpl, err = tmpl.Parse(string(data))
 		if err != nil {
 			return fmt.Errorf("parse template %s: %w", file, err)
 		}
-		tmpl = clone
 	}
 
 	g.templates = tmpl
@@ -327,7 +321,7 @@ func (g *Generator) generateTagPages(data PageData) error {
 		tagData := data
 		tagData.Posts = tagPosts
 		tagData.TagName = tag
-		tagSlug := slugify(tag)
+		tagSlug := content.Slugify(tag)
 		tagData.CanonicalPath = filepath.Join("tags", tagSlug+".html")
 
 		tagFile := tagSlug + ".html"
@@ -369,10 +363,6 @@ func (g *Generator) renderTemplate(name string, data interface{}, output string)
 	return os.WriteFile(outPath, buf.Bytes(), 0644)
 }
 
-func copyDir(src, dst string) error {
-	return copyDirExcluding(src, dst, nil)
-}
-
 func copyDirExcluding(src, dst string, exclude []string) error {
 	excludeMap := make(map[string]bool)
 	for _, f := range exclude {
@@ -402,29 +392,4 @@ func copyDirExcluding(src, dst string, exclude []string) error {
 
 		return os.WriteFile(dstPath, data, info.Mode())
 	})
-}
-
-func escapeHTML(s string) string {
-	var buf strings.Builder
-	for _, c := range s {
-		switch c {
-		case '<':
-			buf.WriteString("&lt;")
-		case '>':
-			buf.WriteString("&gt;")
-		case '"':
-			buf.WriteString("&quot;")
-		case '\'':
-			buf.WriteString("&#39;")
-		case '&':
-			buf.WriteString("&amp;")
-		default:
-			buf.WriteRune(c)
-		}
-	}
-	return buf.String()
-}
-
-func slugify(s string) string {
-	return strings.ToLower(strings.ReplaceAll(strings.TrimSpace(s), " ", "-"))
 }
