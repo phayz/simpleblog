@@ -49,8 +49,7 @@ func TestGenerateFailsWhenPostCannotRender(t *testing.T) {
 	}
 	for name, data := range map[string]string{
 		"layout.html": `{{define "layout"}}index{{end}}`,
-		"light.css":   "",
-		"dark.css":    "",
+		"style.css":    "",
 	} {
 		if err := os.WriteFile(filepath.Join(themesDir, name), []byte(data), 0644); err != nil {
 			t.Fatal(err)

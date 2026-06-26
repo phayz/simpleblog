@@ -188,30 +188,19 @@ func (g *Generator) copyStatic() error {
 		}
 	}
 
-	// Copy light theme CSS
-	lightCSSPath := filepath.Join(g.cfg.ResolveProjectPath("themes"), g.cfg.Themes.Light+".css")
+	// Copy unified style CSS
+	styleCSSPath := filepath.Join(g.cfg.ResolveProjectPath("themes"), "style.css")
 	themesDst := filepath.Join(g.cfg.OutputPath(), "themes")
 	if err := os.MkdirAll(themesDst, 0755); err != nil {
 		return err
 	}
-	if data, err := os.ReadFile(lightCSSPath); err == nil {
-		lightDst := filepath.Join(themesDst, "light.css")
-		if err := os.WriteFile(lightDst, data, 0644); err != nil {
-			return fmt.Errorf("failed to write light CSS: %w", err)
+	if data, err := os.ReadFile(styleCSSPath); err == nil {
+		styleDst := filepath.Join(themesDst, "style.css")
+		if err := os.WriteFile(styleDst, data, 0644); err != nil {
+			return fmt.Errorf("failed to write style CSS: %w", err)
 		}
 	} else {
-		return fmt.Errorf("light theme CSS not found at %s: %w", lightCSSPath, err)
-	}
-
-	// Copy dark theme CSS
-	darkCSSPath := filepath.Join(g.cfg.ResolveProjectPath("themes"), g.cfg.Themes.Dark+".css")
-	if data, err := os.ReadFile(darkCSSPath); err == nil {
-		darkDst := filepath.Join(themesDst, "dark.css")
-		if err := os.WriteFile(darkDst, data, 0644); err != nil {
-			return fmt.Errorf("failed to write dark CSS: %w", err)
-		}
-	} else {
-		return fmt.Errorf("dark theme CSS not found at %s: %w", darkCSSPath, err)
+		return fmt.Errorf("style CSS not found at %s: %w", styleCSSPath, err)
 	}
 
 	return nil

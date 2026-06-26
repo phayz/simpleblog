@@ -15,7 +15,6 @@ type Config struct {
 	Build    BuildConfig    `yaml:"build"`
 	Sidebar  SidebarConfig  `yaml:"sidebar"`
 	Features FeaturesConfig `yaml:"features"`
-	Themes   ThemesConfig   `yaml:"themes"`
 	RootDir  string         `yaml:"-"`
 }
 
@@ -47,11 +46,6 @@ type FeaturesConfig struct {
 	Search           bool `yaml:"search"`
 }
 
-type ThemesConfig struct {
-	Light string `yaml:"light"`
-	Dark  string `yaml:"dark"`
-}
-
 func Default() *Config {
 	return &Config{
 		Site: SiteConfig{
@@ -74,10 +68,6 @@ func Default() *Config {
 			RSS:              true,
 			CodeHighlighting: true,
 			Search:           true,
-		},
-		Themes: ThemesConfig{
-			Light: "light",
-			Dark:  "dark",
 		},
 		RootDir: ".",
 	}
@@ -132,12 +122,6 @@ func (c *Config) Validate() error {
 	}
 	if c.Sidebar.RecentCount < 1 {
 		c.Sidebar.RecentCount = 5
-	}
-	if c.Themes.Light == "" {
-		c.Themes.Light = "light"
-	}
-	if c.Themes.Dark == "" {
-		c.Themes.Dark = "dark"
 	}
 	return nil
 }
